@@ -16,8 +16,8 @@ switch ($method) {
                     m.nm_mahasiswa,
                     m.nim,
                     j.nm_jurusan AS jurusan
-                FROM mahasiswa m 
-                LEFT JOIN jurusan j ON m.id_jurusan = j.id 
+                FROM mahasiswa m  LEFT JOIN jurusan j 
+                ON m.id_jurusan = j.id 
                 WHERE m.id = '$id'";
 
             $result = mysqli_query($koneksi, $query);
@@ -223,7 +223,7 @@ switch ($method) {
         if (mysqli_num_rows($cek_mahasiswa) == 0)
             sendResponse(false, "Mahasiswa tidak ditemukan", null, 404);
 
-        $query = "DELETE FROM mahasiswa WHERE id = '$id'";
+        $query = mysqli_stmt("DELETE FROM mahasiswa WHERE id = '$id'");
 
         if (mysqli_query($koneksi, $query)) {
             sendResponse(true, "Data Berhasil Dihapus", ["id" => $id], 200);
@@ -233,7 +233,7 @@ switch ($method) {
         break;
 
 
-    default:
-        sendResponse(false, "Metode tidak diizinkan", null, 405);
-        break;
+    // default:
+    //     sendResponse(false, "Metode tidak diizinkan", null, 405);
+    //     break;
 }
