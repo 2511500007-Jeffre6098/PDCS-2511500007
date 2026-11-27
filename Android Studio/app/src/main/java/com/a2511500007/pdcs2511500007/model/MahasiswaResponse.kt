@@ -30,3 +30,14 @@ data class Mahasiswa(
 
 
 )
+
+data class MahasiswaDetailResponse (
+    @SerializedName("status")
+    val status: Boolean,
+
+    @SerializedName("message")
+    val message: String? = null,
+
+    @SerializedName("data")
+    val data: Mahasiswa? = null
+)
